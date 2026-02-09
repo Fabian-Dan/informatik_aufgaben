@@ -16,11 +16,6 @@ zieheArmButton.onclick = () => {
     roll.play();
 
     --geld;
-    if (geld <= 0) {
-        geld = 10;
-        const lose = new Audio('lose.mp3');
-        lose.play();
-    }
     showCash();
 
     let spins = 0;
@@ -30,18 +25,25 @@ zieheArmButton.onclick = () => {
         walzen2.innerText = rand();
         walzen3.innerText = rand();
         ++spins;
-        if (spins >= 3) return;
+        if (spins >= 3) {
+            if (walzen1.innerText === walzen2.innerText && walzen2.innerText === walzen3.innerText) {
+                geld += 100;
+                showCash();
+                const win = new Audio('win.mp3');
+                win.play();
+            }
+            if (geld <= 0) {
+                geld = 10;
+                const lose = new Audio('lose.mp3');
+                lose.play();
+            }
+            showCash();
+            return;
+        }
         setTimeout(recurse, 500);
     }
 
     recurse();
-
-    if (walzen1.innerText === walzen2.innerText && walzen2.innerText === walzen3.innerText) {
-        geld += 100;
-        showCash();
-        const win = new Audio('win.mp3');
-        win.play();
-    }
 }
 
 const rand = () => Math.round(Math.random() * 4) + 1;
