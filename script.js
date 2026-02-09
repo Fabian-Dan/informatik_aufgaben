@@ -46,7 +46,9 @@ zieheArmButton.onclick = () => {
     recurse();
 }
 
-const rand = () => Math.round(Math.random() * 4) + 1;
+const rand = () => emoji[Math.round(Math.random() * 4)];
+
+const emoji = ["🎰", "🎲", "🪙", "🔔", "⭐"];
 
 function showCash() {
     geldText.innerText = `Geld = ${geld}€`;
